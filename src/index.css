@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Georgia", serif;
+
+  --color-gold: #D4AF37;
+  --color-luxury-black: #0A0A0A;
+  --color-luxury-gray: #F5F5F5;
+  --color-border-subtle: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-luxury-black text-luxury-gray antialiased font-sans overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif italic tracking-tight font-light;
+  }
+}
+
+@layer components {
+  .grid-container {
+    @apply border border-border-subtle min-h-screen grid grid-cols-1 md:grid-cols-12;
+  }
+
+  .bordered-section {
+    @apply border-b border-border-subtle;
+  }
+
+  .vertical-text {
+    writing-mode: vertical-rl;
+  }
+
+  .letter-spacing-wide {
+    letter-spacing: 0.2em;
+  }
+
+  .btn-luxury {
+    @apply border border-gold px-10 py-4 uppercase text-[11px] tracking-[0.2em] font-sans transition-all duration-300 hover:bg-gold hover:text-luxury-black;
+  }
+}
+
+.luxury-gradient {
+  background: linear-gradient(135deg, #1A1A1A 0%, #050505 100%);
+}
